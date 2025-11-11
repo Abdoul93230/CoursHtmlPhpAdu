@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        span{
+            color: red;
+        }
+        .active{
+            color: red;
+        }
+        .inactive{
+            color: green;
+        }
+
+        .highlight{
+            color: blue;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <nav class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#">Projets</a>
+            <a href="#">Contact</a>
+        </nav>
+</header>
+
+    <section id="hero">
+        <h1 class="inactive">Bienvenue sur mon site</h1>
+    </section>
+    <button id="btn1">Add</button>
+    <button id="btn2">Remove</button>
+    <section class="projects">
+        <div class="project-card inactive">
+            <h2>Projet 1</h2>
+            <button class="submit-btn">Voir plus</button>
+        </div>
+    </section>
+    <div class="card">
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis saepe eius sint non cum laborum beatae nulla officiis voluptatem architecto, ad maiores in dolorum veniam. Repudiandae similique earum repellat perspiciatis?</p>
+    </div>
+
+    <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+   <script>
+// Sélection d'éléments
+const header = document.querySelector('header');
+const allLinks = document.querySelectorAll('.nav-links a');
+const hero = document.getElementById('hero');
+const btn1 = document.getElementById("btn1")
+const btn2 = document.getElementById("btn2")
+
+console.log({header, allLinks, hero});
+// console.log(header, allLinks, hero);
+// Modifier le contenu
+const title = document.querySelector('h1');
+// title.textContent = "Nouveau Titre";
+// title.innerHTML = "<span>Nouveau</span> Titre";
+
+// Modifier les classes
+const card = document.querySelector('.card');
+card.classList.add('active');
+card.classList.remove('inactive');
+
+const f1 = ()=>{
+    title.classList.remove("inactive")
+    title.classList.add("active")
+}
+const f2 = ()=>{
+    title.classList.remove("active")
+    title.classList.contains("active")
+    ?
+    title.classList.remove("active")
+    :
+    title.classList.remove("activedse")
+    ?
+    title.classList.remove("activedse")
+    :
+    null
+    title.classList.add("inactive")
+}
+// btn1.addEventListener("click",f1)
+// btn2.addEventListener("click",()=>{
+//     card.classList.toggle('highlight');
+// })
+
+card.classList.toggle('highlight');
+
+
+// Modifier les styles
+card.style.backgroundColor = 'aqua';
+card.style.transform = 'scale(1.05)';
+
+// Événements
+// const button = document.querySelector('.submit-btn');
+// button.addEventListener('click', function() {
+//     alert('Bouton cliqué !');
+// });
+
+// Événement avec arrow function
+// button.addEventListener('click', () => {
+//     console.log('Clic détecté');
+// });
+
+// Événement avec paramètre
+// allLinks.forEach(link => {
+//     link.addEventListener('click', (e) => {
+//         e.preventDefault();
+//         console.log('Lien cliqué:', e.target.textContent);
+//     });
+// });
+
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    menuToggle.classList.toggle('open');
+});
+
+// Fermer le menu en cliquant sur un lien
+const links = document.querySelectorAll('.nav-links a');
+links.forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.classList.remove('open');
+    });
+});
+
+
+   </script>
+</body>
+
+</html>

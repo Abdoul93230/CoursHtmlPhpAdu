@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de projets en Intelligence Artificielle - Découvrez mes projets innovants en ML, NLP et Computer Vision">
+    <meta name="author" content="Votre Nom">
+    <title>Portfolio IA - Mes Projets d'Intelligence Artificielle</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           RESET ET VARIABLES GLOBALES
+        ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Couleurs principales */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            
+            /* Couleurs neutres */
+            --bg-color: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --border-color: #e2e8f0;
+            
+            /* Ombres */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 20px rgba(0,0,0,0.15);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.2);
+            
+            /* Espacements */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-color);
+        }
+
+        /* ==========================================
+           TYPOGRAPHIE
+        ========================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-secondary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-normal);
+        }
+
+        /* ==========================================
+           CONTENEUR PRINCIPAL
+        ========================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* ==========================================
+           HEADER ET NAVIGATION
+        ========================================== */
+        header {
+            background: var(--primary-gradient);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🤖";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 8px;
+            transition: var(--transition-normal);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Menu mobile (hamburger) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: var(--spacing-xs);
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition-normal);
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+        .hero {
+            background: var(--primary-gradient);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Effet de particules en background */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Boutons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-normal);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Statistiques hero */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ==========================================
+           SECTION PROJETS
+        ========================================== */
+        #projets {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Grille de projets */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animation overlay au hover */
+        .project-image::after {
+            content: "Voir le projet →";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(102, 126, 234, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-normal);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .project-card:hover .project-image::after {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: var(--spacing-md);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-ml {
+            background: #e6f7ff;
+            color: #0066cc;
+        }
+
+        .badge-nlp {
+            background: #fff0f6;
+            color: #c41d7f;
+        }
+
+        .badge-vision {
+            background: #f6ffed;
+            color: #389e0d;
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .project-description {
+            font-size: 0.938rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .tag {
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.813rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================
+           SECTION CONTACT
+        ========================================== */
+        #contact {
+            padding: var(--spacing-xl) 0;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .contact-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .contact-intro p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+
+        /* Formulaire */
+        .contact-form {
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group label .required {
+            color: #e53e3e;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition-normal);
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .char-counter {
+            display: block;
+            text-align: right;
+            font-size: 0.813rem;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-xs);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            margin-top: var(--spacing-md);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-section h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.25rem;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition-normal);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        /* Réseaux sociaux */
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition-normal);
+            font-size: 1.25rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+        @media (max-width: 768px) {
+            /* Navigation mobile */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary-color);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* Hero */
+            .hero {
+                min-height: 500px;
+                padding: var(--spacing-lg) 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+
+            /* Projets */
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Contact */
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: var(--spacing-md);
+            }
+
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ==========================================
+           ANIMATIONS ET EFFETS
+        ========================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection de texte */
+        ::selection {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         HEADER ET NAVIGATION
+    ========================================== -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Portfolio IA</div>
+                
+                <!-- Menu hamburger pour mobile -->
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <!-- Navigation -->
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+    ========================================== -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <span class="hero-label">🚀 Portfolio 2024</span>
+                
+                <h1>
+                    <span class="text-gradient">Intelligence Artificielle</span>
+                    <br>& Machine Learning
+                </h1>
+                
+                <p>
+                    Découvrez mes projets innovants en IA, du traitement du langage naturel 
+                    à la vision par ordinateur. Explorez comment l'intelligence artificielle 
+                    peut transformer nos interactions avec la technologie.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#projets" class="btn btn-primary">
+                        <span>Voir mes projets</span>
+                        <span>→</span>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        Me contacter
+                    </a>
+                </div>
+                
+                <!-- Statistiques -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Projets IA</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Technologies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Open Source</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION PROJETS
+    ========================================== -->
+    <section id="projets">
+        <div class="container">
+            <!-- En-tête de section -->
+            <div class="section-header">
+                <span class="section-label">💼 Mes Réalisations</span>
+                <h2 class="section-title">Projets d'Intelligence Artificielle</h2>
+                <p class="section-description">
+                    Une sélection de mes projets les plus récents en Machine Learning, 
+                    NLP et Computer Vision. Chaque projet représente une solution innovante 
+                    à un problème concret.
+                </p>
+            </div>
+
+            <!-- Grille de projets -->
+            <div class="projects-grid">
+                <!-- Projet 1 : Chatbot NLP -->
+                <article class="project-card">
+                    <div class="project-image">
+                        💬
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="category-badge badge-nlp">NLP</span>
+                        </div>
+                        <h3>Chatbot Intelligent Multi-langue</h3>
+                        <p class="project-description">
+                            Un chatbot conversationnel capable de comprendre et répondre 
+                            en plusieurs langues grâce au traitement du langage naturel avancé.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">TensorFlow</span>
+                            <span class="tag">NLTK</span>
+                            <span class="tag">Flask</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 2 : Détection d'objets -->
+                <article class="project-card">
+                    <div class="project-image">
+                        👁️
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="category-badge badge-vision">Vision</span>
+                        </div>
+                        <h3>Détection d'Objets en Temps Réel</h3>
+                        <p class="project-description">
+                            Système de détection et classification d'objets en temps réel 
+                            utilisant YOLOv8 pour la surveillance intelligente.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">YOLO</span>
+                            <span class="tag">OpenCV</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 3 : Prédiction ML -->
+                <article class="project-card">
+                    <div class="project-image">
+                        📊
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="category-badge badge-ml">ML</span>
+                        </div>
+                        <h3>Prédiction de Prix Immobiliers</h3>
+                        <p class="project-description">
+                            Modèle de machine learning pour prédire les prix immobiliers 
+                            avec une précision de 92% basé sur multiples features.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">Streamlit</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 4 : Reconnaissance faciale -->
+                <article class="project-card">
+                    <div class="project-image">
+                        🔐
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="category-badge badge-vision">Vision</span>
+                        </div>
+                        <h3>Reconnaissance Faciale Sécurisée</h3>
+                        <p class="project-description">
+                            Système de reconnaissance faciale avec détection de vivacité 
+                            pour prévenir les fraudes par photo ou vidéo.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">TensorFlow</span>
+                            <span class="tag">OpenCV</span>
+                            <span class="tag">dlib</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 5 : Générateur de texte -->
+                <article class="project-card">
+                    <div class="project-image">
+                        ✍️
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="category-badge badge-nlp">NLP</span>
+                        </div>
+                        <h3>Générateur de Texte avec GPT</h3>
+                        <p class="project-description">
+                            Application de génération de contenu créatif utilisant des 
+                            modèles GPT fine-tunés pour différents styles d'écriture.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">OpenAI</span>
+                            <span class="tag">Transformers</span>
+                            <span class="tag">FastAPI</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 6 : Analyse de sentiments -->
+                <article class="project-card">
+                    <div class="project-image">
+                        😊
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="category-badge badge-nlp">NLP</span>
+                        </div>
+                        <h3>Analyse de Sentiments Temps Réel</h3>
+                        <p class="project-description">
+                            Dashboard d'analyse de sentiments sur les réseaux sociaux 
+                            pour suivre la perception de marques et événements.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">BERT</span>
+                            <span class="tag">Tweepy</span>
+                            <span class="tag">Dash</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION CONTACT
+    ========================================== -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <!-- En-tête -->
+                <div class="contact-intro">
+                    <span class="section-label">📬 Contactez-moi</span>
+                    <h2>Travaillons ensemble</h2>
+                    <p>
+                        Vous avez un projet en tête ? Une question sur mes réalisations ? 
+                        N'hésitez pas à me contacter, je vous répondrai dans les plus brefs délais.
+                    </p>
+                </div>
+
+                <!-- Formulaire de contact -->
+                <form class="contact-form" id="contactForm">
+                    <!-- Ligne 1 : Nom et Email -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">
+                                Nom complet <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="name" 
+                                    name="name" 
+                                    placeholder="Jean Dupont"
+                                    required
+                                    minlength="3"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                Email <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="jean.dupont@example.com"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 2 : Sujet -->
+                    <div class="form-group">
+                        <label for="subject">
+                            Sujet <span class="required">*</span>
+                        </label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Choisissez un sujet...</option>
+                            <option value="collaboration">Opportunité de collaboration</option>
+                            <option value="question">Question technique</option>
+                            <option value="feedback">Feedback sur un projet</option>
+                            <option value="recrutement">Opportunité de recrutement</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <!-- Ligne 3 : Message -->
+                    <div class="form-group">
+                        <label for="message">
+                            Message <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            placeholder="Décrivez votre projet ou posez votre question..."
+                            required
+                            minlength="10"
+                            maxlength="500"
+                        ></textarea>
+                        <span class="char-counter">
+                            <span id="charCount">0</span> / 500 caractères
+                        </span>
+                    </div>
+
+                    <!-- Bouton de soumission -->
+                    <button type="submit" class="btn btn-submit">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- À propos -->
+                <div class="footer-section">
+                    <h3>📚 À propos</h3>
+                    <p>
+                        Passionné par l'Intelligence Artificielle et le Machine Learning, 
+                        je crée des solutions innovantes pour résoudre des problèmes complexes. 
+                        Spécialisé en NLP, Computer Vision et Deep Learning.
+                    </p>
+                </div>
+
+                <!-- Liens rapides -->
+                <div class="footer-section">
+                    <h3>🔗 Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#projets">Mes Projets</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Technologies -->
+                <div class="footer-section">
+                    <h3>💻 Technologies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Python & TensorFlow</a></li>
+                        <li><a href="#">PyTorch & Keras</a></li>
+                        <li><a href="#">Scikit-learn & Pandas</a></li>
+                        <li><a href="#">OpenCV & YOLO</a></li>
+                        <li><a href="#">NLP & Transformers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="footer-section">
+                    <h3>🌐 Suivez-moi</h3>
+                    <p>Connectons-nous sur les réseaux sociaux</p>
+                    <div class="social-links">
+                        <a href="https://github.com" class="social-link" target="_blank" title="GitHub">
+                            💻
+                        </a>
+                        <a href="https://linkedin.com" class="social-link" target="_blank" title="LinkedIn">
+                            💼
+                        </a>
+                        <a href="https://twitter.com" class="social-link" target="_blank" title="Twitter">
+                            🐦
+                        </a>
+                        <a href="mailto:contact@example.com" class="social-link" title="Email">
+                            📧
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Portfolio IA. Tous droits réservés. | Fait avec ❤️ et IA</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+    <script>
+        // ========================================
+        // Menu mobile toggle
+        // ========================================
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ========================================
+        // Compteur de caractères pour le textarea
+        // ========================================
+        const messageTextarea = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+
+        if (messageTextarea) {
+            messageTextarea.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+                
+                // Changer la couleur si proche de la limite
+                if (this.value.length > 450) {
+                    charCount.style.color = '#e53e3e';
+                } else {
+                    charCount.style.color = 'var(--text-secondary)';
+                }
+            });
+        }
+
+        // ========================================
+        // Validation du formulaire
+        // ========================================
+        const contactForm = document.getElementById('contactForm');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Récupérer les valeurs
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                // Validation basique
+                if (name.length < 3) {
+                    alert('Le nom doit contenir au moins 3 caractères');
+                    return;
+                }
+
+                if (!email.includes('@')) {
+                    alert('Veuillez entrer un email valide');
+                    return;
+                }
+
+                if (!subject) {
+                    alert('Veuillez sélectionner un sujet');
+                    return;
+                }
+
+                if (message.length < 10) {
+                    alert('Le message doit contenir au moins 10 caractères');
+                    return;
+                }
+
+                // Simulation d'envoi (à remplacer par un vrai envoi en Semaine 3)
+                alert(`✅ Message envoyé avec succès !\n\nNom: ${name}\nEmail: ${email}\nSujet: ${subject}`);
+                
+                // Réinitialiser le formulaire
+                contactForm.reset();
+                charCount.textContent = '0';
+            });
+        }
+
+        // ========================================
+        // Smooth scroll pour les ancres
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ========================================
+        // Animation des statistiques au scroll
+        // ========================================
+        const stats = document.querySelectorAll('.stat-number');
+        
+        const animateStats = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const finalValue = target.textContent;
+                    
+                    // Animation simple des chiffres
+                    if (!target.classList.contains('animated')) {
+                        target.style.opacity = '0';
+                        setTimeout(() => {
+                            target.style.transition = 'opacity 0.5s ease';
+                            target.style.opacity = '1';
+                        }, 100);
+                        target.classList.add('animated');
+                    }
+                    
+                    observer.unobserve(target);
+                }
+            });
+        };
+
+        const statsObserver = new IntersectionObserver(animateStats, {
+            threshold: 0.5
+        });
+
+        stats.forEach(stat => statsObserver.observe(stat));
+
+        // ========================================
+        // Animation des cartes de projet au scroll
+        // ========================================
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        const animateCards = (entries, observer) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(30px)';
+                        
+                        setTimeout(() => {
+                            entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 50);
+                    }, index * 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const cardsObserver = new IntersectionObserver(animateCards, {
+            threshold: 0.1
+        });
+
+        projectCards.forEach(card => cardsObserver.observe(card));
+
+        // ========================================
+        // Console message (pour les curieux)
+        // ========================================
+        console.log('%c🤖 Portfolio IA', 'font-size: 24px; font-weight: bold; color: #667eea;');
+        console.log('%cBienvenue sur mon portfolio ! 🚀', 'font-size: 14px; color: #718096;');
+        console.log('%cSi vous consultez cette console, vous êtes probablement un développeur curieux. N\'hésitez pas à me contacter ! 😊', 'font-size: 12px; color: #a0aec0;');
+    </script>
+</body>
+</html>
